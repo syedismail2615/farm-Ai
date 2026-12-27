@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f3">
+  <meta name="description" content="A demonstration agricultural helpdesk interface backed by a local Kisan Call Centre API.">
+  <title>Kisan Call Centre Query Assistant</title>
+  <link rel="icon" href="assets/leaf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="components/ui.js"></script>
+  <script defer src="pages/content.js"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" data-page="home" aria-label="Kisan assistant home">
+        <span class="brand-mark"><img src="assets/leaf.svg" alt=""></span>
+        <span class="brand-copy"><strong>Kisan<span>Saathi</span></strong><small>AGRI HELP DESK</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Workspace">
+        <button class="nav-link active" type="button" data-page="home"><span data-icon="grid"></span>Dashboard</button>
+        <button class="nav-link" type="button" data-page="assistant"><span data-icon="spark"></span>AI Farmer Assistant<span class="nav-dot"></span></button>
+        <button class="nav-link" type="button" data-page="diseases"><span data-icon="leaf"></span>Crop diseases</button>
+        <button class="nav-link" type="button" data-page="pests"><span data-icon="bug"></span>Pest management</button>
+        <button class="nav-link" type="button" data-page="fertilizer"><span data-icon="flask"></span>Fertilizer guidance</button>
+        <button class="nav-link" type="button" data-page="schemes"><span data-icon="landmark"></span>Government schemes</button>
+        <button class="nav-link" type="button" data-page="search"><span data-icon="search"></span>Search questions</button>
+      </nav>
+      <div class="sidebar-label sidebar-label-spaced">YOUR ACTIVITY</div>
+      <nav class="nav-list" aria-label="Your activity">
+        <button class="nav-link" type="button" data-page="history"><span data-icon="history"></span>Conversation history</button>
+        <button class="nav-link" type="button" data-page="support"><span data-icon="message"></span>Feedback &amp; support</button>
+        <button class="nav-link" type="button" data-page="about"><span data-icon="info"></span>About project</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <span class="help-icon" data-icon="headset"></span>
+          <strong>Need a hand?</strong>
+          <p>This demo does not replace local agricultural advice.</p>
+          <button type="button" class="help-link" data-page="support">Send feedback <span data-icon="arrow-right"></span></button>
+        </div>
+        <div class="profile-row">
+          <span class="avatar avatar-small">KS</span>
+          <span class="profile-copy"><strong>Farm helper</strong><small>Demo workspace</small></span>
+          <span class="profile-more" aria-hidden="true" data-icon="more"></span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span data-icon="menu"></span></button>
+        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong id="pageBreadcrumb">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="demo-pill" id="apiStatusBadge"><span></span><span id="apiStatusLabel">CHECKING API</span></span>
+          <button class="connection-button" id="connectionToggle" type="button" aria-label="Switch between AI API and frontend-only demo mode">
+            <span class="connection-dot"></span><span id="connectionLabel">Online API</span><span class="chevron" data-icon="chevron-down"></span>
+          </button>
+          <span class="topbar-divider"></span>
+          <span class="avatar avatar-top" aria-label="Farm helper">KS</span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page-view active" id="page-home" data-title="Dashboard">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR AGRICULTURE HELPDESK</div>
+              <h1>Good day, farmer <span class="wave">✳</span></h1>
+              <p class="page-intro">What would you like help with today?</p>
+            </div>
+            <div class="date-chip"><span data-icon="calendar"></span><span id="todayDate"></span></div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-content">
+              <span class="hero-kicker"><span data-icon="spark"></span> YOUR FARMING COMPANION</span>
+              <h2>Questions about your farm?<br><span>Let’s work through them.</span></h2>
+              <p>Explore sample guidance for crops, pests, fertilizers and more. Responses are demonstrations, not expert advice.</p>
+              <button class="button button-white" type="button" data-page="assistant">Ask the assistant <span data-icon="arrow-right"></span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="sun-orb"></div><div class="hero-hill hill-back"></div><div class="hero-hill hill-front"></div>
+              <span class="hero-stem stem-one"></span><span class="hero-stem stem-two"></span><span class="hero-stem stem-three"></span>
+              <span class="hero-leaf leaf-one"></span><span class="hero-leaf leaf-two"></span><span class="hero-leaf leaf-three"></span>
+              <span class="hero-leaf leaf-four"></span><span class="hero-leaf leaf-five"></span>
+              <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✳</span>
+            </div>
+          </div>
+
+          <form class="dashboard-search search-shell" id="dashboardSearch">
+            <span class="search-leading" data-icon="search"></span>
+            <input id="dashboardSearchInput" type="search" placeholder="Ask anything about your farm…" aria-label="Search agricultural questions">
+            <kbd>ENTER</kbd>
+            <button class="button button-green search-submit" type="submit">Ask a question <span data-icon="arrow-right"></span></button>
+          </form>
+          <div class="popular-row"><span>POPULAR:</span>
+            <button type="button" class="text-chip" data-ask="How can I describe symptoms on my crop?">Crop symptoms</button>
+            <button type="button" class="text-chip" data-ask="Where can I find verified pest guidance?">Pest guidance</button>
+            <button type="button" class="text-chip" data-ask="What should I check before using fertilizer?">Fertilizer basics</button>
+          </div>
+
+          <div class="section-heading section-heading-spaced">
+            <div><h2>Explore services</h2><p>Find a starting point for your question</p></div>
+            <button class="subtle-link" type="button" data-page="search">Browse all <span data-icon="arrow-right"></span></button>
+          </div>
+          <div class="service-grid" id="serviceGrid"></div>
+
+          <div class="dashboard-lower">
+            <section class="panel recent-panel">
+              <div class="panel-heading"><div><h2>Recent questions</h2><p>Your latest online and offline conversations</p></div><button class="subtle-link" type="button" data-page="history">View history <span data-icon="arrow-right"></span></button></div>
+              <div id="recentQueries" class="recent-list"></div>
+            </section>
+            <section class="panel quick-panel">
+              <div class="panel-heading"><div><h2>Frequently asked</h2><p>Popular starting points</p></div></div>
+              <div id="popularQuestions" class="question-list"></div>
+            </section>
+          </div>
+          <div class="demo-note"><span data-icon="info"></span><span><strong>Source-data reminder.</strong> Module cards are interface samples. Answers require relevant, indexed KCC source records; none has been provided yet. Check with a qualified local expert before making farm decisions.</span></div>
+        </section>
+
+        <section class="page-view" id="page-assistant" data-title="AI Farmer Assistant">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> RETRIEVAL-AUGMENTED AGRICULTURAL HELP</div><h1>AI Farmer Assistant</h1><p class="page-intro">Compare offline answers from retrieved KCC records with Granite responses grounded in those sources.</p></div><button class="button button-outline" id="clearChat" type="button"><span data-icon="trash"></span> New conversation</button></div>
+          <div class="chat-layout">
+            <section class="chat-panel">
+              <div class="chat-toolbar">
+                <div class="assistant-identity"><span class="assistant-avatar"><span data-icon="spark"></span></span><span><strong>KisanSaathi</strong><small><span class="status-live" id="chatStatusDot"></span><span id="chatStatusLabel">Checking local API…</span></small></span></div>
+                <div class="chat-controls">
+                  <label class="select-label" for="languageSelect">RESPONSE</label>
+                  <select id="languageSelect" aria-label="Response language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option></select>
+                  <label class="select-label" for="voiceLanguageSelect">VOICE</label>
+                  <select id="voiceLanguageSelect" aria-label="Speech language">
+                    <option value="en-US">English</option>
+                    <option value="hi-IN">हिन्दी</option>
+                    <option value="te-IN">తెలుగు</option>
+                    <option value="ta-IN">தமிழ்</option>
+                    <option value="kn-IN">ಕನ್ನಡ</option>
+                    <option value="mr-IN">मराठी</option>
+                  </select>
+                  <label class="visually-hidden" for="chatModeSelect">Answer mode</label>
+                  <select id="chatModeSelect" aria-label="Answer mode"><option value="auto">Automatic</option><option value="offline">Offline retrieval</option><option value="online">Online Granite AI</option></select>
+                </div>
+              </div>
+              <div class="voice-settings" aria-label="Speech playback settings">
+                <div class="voice-settings-grid">
+                  <label class="voice-setting" for="speechVoiceSelect"><span>AVAILABLE VOICE</span><select id="speechVoiceSelect" aria-label="Speech voice"><option value="">Browser default</option></select></label>
+                  <label class="voice-setting" for="speechRateSelect"><span>SPEECH RATE</span><select id="speechRateSelect" aria-label="Speech rate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select></label>
+                </div>
+                <p class="voice-settings-note" id="voiceCapabilitiesNote">Browser speech features and voices vary by device. Recognition audio may be processed by your browser's service; check its privacy settings.</p>
+                <p class="speech-playback-status" id="speechStatusLabel" role="status" aria-live="polite">Answer audio is user-initiated.</p>
+              </div>
+              <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Conversation"></div>
+              <div class="suggestion-block"><span class="suggestion-label">TRY ASKING · DEMO PROMPTS</span><div class="suggestion-row" id="suggestionQuestions"></div></div>
+              <form class="chat-composer" id="chatForm">
+                <label class="visually-hidden" for="chatInput">Your agricultural question</label>
+                <textarea id="chatInput" rows="1" maxlength="500" placeholder="Type your question here…" required></textarea>
+                <div class="voice-input-row">
+                  <button class="voice-input-button" id="voiceInputButton" type="button" aria-label="Start voice input" aria-pressed="false" aria-describedby="voiceInputStatus"><span data-icon="mic"></span><span id="voiceButtonText">Speak</span></button>
+                  <p class="voice-input-status" id="voiceInputStatus" role="status" aria-live="polite">Speak a question, then review or edit the text before sending.</p>
+                </div>
+                <div class="composer-footer"><span class="composer-note"><span data-icon="lock"></span><span id="composerNote">Question text sent only to your local API</span></span><span class="composer-actions"><span class="char-count" id="charCount">0 / 500</span><button class="send-button" type="submit" aria-label="Send question"><span data-icon="send"></span></button></span></div>
+              </form>
+            </section>
+            <aside class="chat-side">
+              <div class="side-info-card"><span class="side-info-icon" data-icon="book"></span><h3>How answers work</h3><p>Offline mode retrieves source Q&amp;A records. Automatic and online modes may add a Granite response grounded in those records when credentials are configured.</p><button type="button" class="subtle-link" data-page="about">About this project <span data-icon="arrow-right"></span></button></div>
+              <div class="side-info-card history-mini"><div class="panel-heading"><div><h3>Recent chats</h3></div><button class="icon-button" type="button" data-page="history" aria-label="View conversation history"><span data-icon="arrow-right"></span></button></div><div id="chatRecentList"></div></div>
+              <div class="side-caution"><span data-icon="shield"></span><p><strong>For real farm decisions</strong><br>Contact a local agricultural extension officer or qualified professional.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-diseases" data-title="Crop diseases">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> CROP HEALTH</div><h1>Crop disease information</h1><p class="page-intro">A sample symptom library to help organize observations—not a diagnostic tool.</p></div><span class="sample-label"><span data-icon="info"></span> DEMONSTRATION DATA</span></div>
+          <div class="module-callout callout-leaf"><span data-icon="leaf"></span><div><strong>Symptoms can have many causes</strong><p>Examples below are fictional interface samples. Similar symptoms may require different responses; consult a local crop specialist for diagnosis.</p></div></div>
+          <div class="module-grid" id="diseaseGrid"></div>
+        </section>
+
+        <section class="page-view" id="page-pests" data-title="Pest management">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> INTEGRATED PEST MANAGEMENT</div><h1>Pest management</h1><p class="page-intro">Explore sample observation and prevention prompts.</p></div><span class="sample-label"><span data-icon="info"></span> DEMONSTRATION DATA</span></div>
+          <div class="module-callout callout-amber"><span data-icon="shield"></span><div><strong>Identify before you act</strong><p>These examples are not treatment recommendations. Avoid applying chemicals based on an unverified identification.</p></div></div>
+          <div class="module-grid" id="pestGrid"></div>
+        </section>
+
+        <section class="page-view" id="page-fertilizer" data-title="Fertilizer guidance">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> SOIL &amp; NUTRIENTS</div><h1>Fertilizer guidance</h1><p class="page-intro">Start with the right questions before choosing any input.</p></div><span class="sample-label"><span data-icon="info"></span> DEMONSTRATION DATA</span></div>
+          <div class="module-callout callout-blue"><span data-icon="flask"></span><div><strong>No universal fertilizer plan</strong><p>Crop needs depend on local conditions and soil. This page contains general checklists only—not rates, products, or application schedules.</p></div></div>
+          <div class="module-grid" id="fertilizerGrid"></div>
+        </section>
+
+        <section class="page-view" id="page-schemes" data-title="Government schemes">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> PUBLIC RESOURCES</div><h1>Government schemes</h1><p class="page-intro">A safe checklist for finding and verifying official support.</p></div><span class="sample-label"><span data-icon="info"></span> DEMONSTRATION DATA</span></div>
+          <div class="module-callout callout-purple"><span data-icon="landmark"></span><div><strong>No scheme listings are verified here</strong><p>Eligibility and availability change by location and date. Use official government sources or a local agriculture office to confirm current details.</p></div></div>
+          <div class="module-grid" id="schemeGrid"></div>
+          <div class="official-source-card"><span data-icon="external"></span><div><strong>Verify information at its source</strong><p>This offline demo does not link to or verify government portals. Search for the official website of your local, state, or national agriculture department.</p></div></div>
+        </section>
+
+        <section class="page-view" id="page-search" data-title="Search questions">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE LIBRARY</div><h1>Search agricultural questions</h1><p class="page-intro" id="searchIntro">Filter the local demonstration question set.</p></div></div>
+          <form class="library-search search-shell" id="librarySearchForm"><span class="search-leading" data-icon="search"></span><input id="librarySearchInput" type="search" placeholder="Search sample questions" aria-label="Search agricultural questions"><button class="button button-green" type="submit">Search <span data-icon="arrow-right"></span></button></form>
+          <div class="filter-row" id="searchFilters" aria-label="Filter questions"></div>
+          <div class="search-results-header"><span id="searchResultCount">Questions</span><span id="searchResultNote">Sample content · Not professional advice</span></div>
+          <div class="faq-results" id="faqResults"></div>
+          <div class="empty-state hidden" id="searchEmpty"><span data-icon="search"></span><strong>No matching questions</strong><p>Try another search term or choose a different topic.</p></div>
+        </section>
+
+        <section class="page-view" id="page-history" data-title="Conversation history">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR LOCAL HISTORY</div><h1>Conversation history</h1><p class="page-intro">Online chats are stored by the local backend; offline demos stay in this browser.</p></div><button class="button button-outline" id="clearHistory" type="button"><span data-icon="trash"></span> Clear history</button></div>
+          <div class="privacy-banner"><span data-icon="lock"></span><span>Online conversations are stored in the local SQLite backend. Offline demo conversations stay in this browser.</span></div>
+          <div class="history-list" id="historyList"></div>
+          <div class="empty-state hidden" id="historyEmpty"><span data-icon="history"></span><strong>No conversations yet</strong><p>Questions you ask the assistant will appear here.</p><button class="button button-green" type="button" data-page="assistant">Start a conversation <span data-icon="arrow-right"></span></button></div>
+        </section>
+
+        <section class="page-view" id="page-support" data-title="Feedback &amp; support">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> WE’RE LISTENING</div><h1>Feedback &amp; support</h1><p class="page-intro">Share feedback about this frontend demonstration.</p></div></div>
+          <div class="support-layout">
+            <form class="support-form panel" id="feedbackForm" novalidate>
+              <div class="form-heading"><span class="form-icon" data-icon="message"></span><div><h2>Send feedback</h2><p>Feedback is submitted to the local backend and stored in its SQLite database.</p></div></div>
+              <label for="feedbackName">Your name <span>(optional)</span></label><input id="feedbackName" name="name" maxlength="80" placeholder="How should we address you?">
+              <label for="feedbackEmail">Email address <span>(optional)</span></label><input id="feedbackEmail" name="email" type="email" maxlength="120" placeholder="you@example.com">
+              <label for="feedbackTopic">What is this about?</label><select id="feedbackTopic" name="topic" required><option value="">Choose a topic</option><option>Website feedback</option><option>Content suggestion</option><option>Accessibility</option><option>Other</option></select><span class="field-error" id="topicError"></span>
+              <label for="feedbackMessage">Your message</label><textarea id="feedbackMessage" name="message" rows="5" maxlength="1000" placeholder="Tell us what you think…" required></textarea><span class="field-error" id="messageError"></span>
+              <button class="button button-green form-submit" type="submit">Submit feedback <span data-icon="arrow-right"></span></button>
+              <p class="form-privacy"><span data-icon="lock"></span> Local development API only. Do not include sensitive information.</p>
+            </form>
+            <aside class="support-aside"><div class="side-info-card"><span class="side-info-icon" data-icon="headset"></span><h3>Need agricultural advice?</h3><p>This is a frontend prototype, not a staffed helpdesk. For crop-specific advice, speak with a qualified local agricultural professional or your local extension office.</p></div><div class="side-info-card"><span class="side-info-icon" data-icon="shield"></span><h3>Protect your information</h3><p>Do not enter private, financial, or sensitive personal information into this demonstration form.</p></div></aside>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-about" data-title="About project">
+          <div class="page-title-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> ABOUT THE DEMO</div><h1>KisanSaathi</h1><p class="page-intro">Kisan Call Centre Query Assistant — AI Agricultural Helpdesk</p></div><span class="demo-pill about-pill"><span></span> PROJECT DEMO</span></div>
+          <div class="about-hero"><div class="about-mark"><img src="assets/leaf.svg" alt=""></div><div><h2>A helpful starting point for farm questions.</h2><p>This prototype connects to a local FastAPI service for chat history and feedback. Optional KCC retrieval and IBM Granite responses require the source dataset, local index, and backend configuration; none are bundled with this demonstration.</p></div></div>
+          <div class="about-grid">
+            <article class="about-card"><span class="about-card-icon" data-icon="spark"></span><h3>Grounded assistant</h3><p>FAISS retrieves KCC records. Optional Granite answers use those records as context; online credentials stay on the backend.</p></article>
+            <article class="about-card"><span class="about-card-icon" data-icon="history"></span><h3>Local conversations</h3><p>Online conversations are stored in the local SQLite backend; offline demo chats remain in browser storage.</p></article>
+            <article class="about-card"><span class="about-card-icon" data-icon="search"></span><h3>KCC dataset retrieval</h3><p>Only records above the configured similarity threshold are shown. No original dataset was included with this project.</p></article>
+          </div>
+          <div class="about-disclaimer"><span data-icon="info"></span><div><strong>Important limitation</strong><p>Backend answers require an original, processed KCC dataset. AI answers can be incomplete or incorrect and are not verified professional guidance. Verify changing schemes and regulated products with current official sources and qualified local experts.</p></div></div>
+          <div class="about-footer"><span>Built with HTML, CSS &amp; vanilla JavaScript</span><span>Frontend demonstration · No external APIs</span></div>
+        </section>
+      </main>
+      <footer class="app-footer"><span>© KisanSaathi · Frontend demo</span><span><span class="footer-dot"></span> No live agricultural data</span></footer>
+    </div>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

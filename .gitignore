@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.env
+backend/.env
+.env.*
+!.env.example
+!backend/.env.example
+*.tmp
+backend/data/*.db
+backend/data/*.sqlite
+backend/data/*.sqlite3
+backend/data/raw/
+backend/data/processed/
+backend/data/models/
